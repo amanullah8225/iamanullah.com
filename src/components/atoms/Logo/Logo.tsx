@@ -1,36 +1,20 @@
-'use client';
-
-import Aman from './aman_ullah.jpg';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+
+import Aman from './aman_ullah.jpg';
 
 const Logo = () => {
 	return (
-		<Link href="/" passHref legacyBehavior>
-			<motion.a
-				className="group relative transition whitespace-nowrap hover:transition duration-300 text-2xl font-bold flex gap-4 items-center"
-				animate={{ opacity: 1, y: 0 }}
-				initial={{ opacity: 0, y: -10 }}
-			>
-				<Image
-					src={Aman}
-					width={48}
-					height={48}
-					quality={100}
-					alt="Vectorised image of Aman Ullah"
-					className="w-12 h-12"
-					style={{
-						borderRadius: '50%',
-					}}
-				/>
-				<span className="transition duration-300 opacity-100 group-hover:opacity-0">
-					@amanullah8225
-				</span>
-				<span className="absolute transition duration-300 left-16 opacity-0 group-hover:opacity-100 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r from-blue-start to-blue-stop dark:from-purple-start dark:to-purple-stop">
-					Aman Ullah
-				</span>
-			</motion.a>
+		<Link href="/" className="flex items-center gap-3 text-lg font-bold">
+			<Image
+				src={Aman}
+				width={40}
+				height={40}
+				alt=""
+				className="h-10 w-10 rounded-full"
+				priority
+			/>
+			<span>Aman Ullah</span>
 		</Link>
 	);
 };

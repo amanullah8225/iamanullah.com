@@ -4,14 +4,32 @@ import { Container } from 'Atoms/Container';
 
 export default function NotFound() {
 	return (
-		<Container>
-			<div className="flex flex-col items-center justify-center py-32 text-center">
-				<p className="headline text-6xl md:text-8xl">404</p>
-				<h1 className="mt-4 text-xl md:text-2xl">This page could not be found.</h1>
-				<Link href="/" className="mt-8 underline">
-					Back to home
-				</Link>
-			</div>
+		<Container className="pb-10 pt-20 md:pt-28">
+			<p className="text-muted">Error 404</p>
+			<h1 className="mt-3 max-w-[18ch] text-title font-bold">
+				There&apos;s no page at this address.
+			</h1>
+			<p className="mt-6 max-w-measure text-lg">
+				It may have moved when the site was reorganised. Case studies now live
+				under Work.
+			</p>
+			<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+				<li>
+					<Link href="/" className="link">
+						Home
+					</Link>
+				</li>
+				<li>
+					<Link href="/work" className="link">
+						Work
+					</Link>
+				</li>
+				<li>
+					<Link href="/contact" className="link">
+						Contact
+					</Link>
+				</li>
+			</ul>
 		</Container>
 	);
 }

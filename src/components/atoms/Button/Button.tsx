@@ -1,65 +1,69 @@
-'use client';
-
 import classNames from 'classnames';
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 
-type Button = {
-	onClick: (...args: unknown[]) => void;
+type Variant = 'primary' | 'secondary';
+
+type ButtonProps = {
+	onClick: () => void;
 	type?: 'submit' | 'button';
 	disabled?: boolean;
 	className?: string;
+	variant?: Variant;
 	children: ReactNode;
 };
 
-type Link = {
+type LinkProps = {
 	href: string;
 	target?: '_blank' | '_self';
 	className?: string;
-	download?: boolean;
+	download?: boolean | string;
+	variant?: Variant;
 	children: ReactNode;
 };
 
-export type ButtonProps = Button | Link;
+export type Props = ButtonProps | LinkProps;
 
-const isLink = (button: Button | Link): button is Link => {
-	return (button as Link).href !== undefined;
+const isLink = (props: Props): props is LinkProps =>
+	(props as LinkProps).href !== undefined;
+
+const variants: Record<Variant, string> = {
+	primary:
+		'bg-ink text-paper hover:bg-accent dark:hover:text-paper border border-ink hover:border-accent',
+	secondary: 'border border-line text-ink hover:border-ink',
 };
 
-const Button: FC<ButtonProps> = (props) => {
-	const { className, children } = props;
-	const href = isLink(props) ? props.href : undefined;
-	const target = isLink(props) ? props.target : undefined;
-	const download = isLink(props) ? props.download : false;
-	const onClick = !isLink(props) ? props.onClick : undefined;
-	const type = !isLink(props) ? props.type : undefined;
-	const disabled = !isLink(props) ? props.disabled || false : undefined;
-
-	const classes =
-		'block gradient-border transition transition-300 rounded-md px-4 py-2 headline hover:gradient-bg hover:text-off-white';
+const Button = (props: Props) => {
+	const classes = classNames(
+		'inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-base font-bold leading-none transition-colors',
+		variants[props.variant ?? 'secondary'],
+		props.className
+	);
 
 	if (isLink(props)) {
 		return (
 			<a
-				href={href}
-				target={target}
-				className={classNames(classes, className)}
-				download={download}
+				href={props.href}
+				target={props.target}
+				rel={props.target === '_blank' ? 'noopener noreferrer' : undefined}
+				download={props.download}
+				className={classes}
 			>
-				{children}
+				{props.children}
 			</a>
 		);
 	}
 
 	return (
 		<button
-			type={type}
-			onClick={onClick}
-			className={classNames(classes, className)}
-			disabled={disabled}
+			type={props.type ?? 'button'}
+			onClick={props.onClick}
+			disabled={props.disabled}
+			className={classes}
 		>
-			{children}
+			{props.children}
 		</button>
 	);
 };
 
+export type { Props as ButtonProps };
 export { Button };

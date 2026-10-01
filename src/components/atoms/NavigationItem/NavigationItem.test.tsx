@@ -1,36 +1,27 @@
+import { render, screen } from '@testing-library/react';
+
 import { NavigationItem } from '../NavigationItem';
-import { render } from '@testing-library/react';
 
 jest.mock('next/navigation', () => ({
 	__esModule: true,
-	usePathname: jest.fn().mockReturnValue('/'),
+	usePathname: jest.fn().mockReturnValue('/work/some-project'),
 }));
 
-jest.mock('next/link', () => {
-	const React = require('react');
-	return ({ children, href }: React.PropsWithChildren<{ href: string }>) =>
-		React.cloneElement(React.Children.only(children), { href });
-});
-
 describe('NavigationItem', () => {
-	it('renders correctly', () => {
-		const { container } = render(
-			<NavigationItem
-				href="/"
-				title="Navigation Link"
-				variants={{
-					hidden: { opacity: 0, x: -50 },
-					visible: (custom: number) => ({
-						opacity: 1,
-						x: 0,
-						transition: { delay: custom },
-					}),
-				}}
-				initial="initial"
-				animate="animate"
-				customDelay={0}
-			/>
+	it('marks the link for the current section as the current page', () => {
+		render(
+			<ul>
+				<NavigationItem href="/work" title="Work" />
+				<NavigationItem href="/about" title="About" />
+			</ul>
 		);
-		expect(container).toMatchSnapshot();
+
+		expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute(
+			'aria-current',
+			'page'
+		);
+		expect(screen.getByRole('link', { name: 'About' })).not.toHaveAttribute(
+			'aria-current'
+		);
 	});
 });

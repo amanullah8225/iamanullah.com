@@ -1,23 +1,15 @@
-/* eslint-disable sort-imports */
 import { Metadata } from 'next';
+import Link from 'next/link';
 
-import { Container } from 'Atoms/Container';
 import { Button } from 'Atoms/Button';
-import { Icon } from 'Atoms/Icon';
-import { WorkExperience } from 'Organisms/WorkExperience';
+import { CareerTimeline } from 'Organisms/CareerTimeline';
 import { CaseStudy } from 'Molecules/CaseStudy';
-import { IJob } from '@types';
-
-import LogoFigma from 'Public/assets/tools/figma.svg';
-import LogoNext from 'Public/assets/tools/nextjs.svg';
-import LogoReact from 'Public/assets/tools/reactjs.svg';
-import LogoWebpack from 'Public/assets/tools/webpack.svg';
-import LogoStorybook from 'Public/assets/tools/storybook.svg';
-import LogoTurboPack from 'Public/assets/tools/turbopack.svg';
-import LogoTurboRepo from 'Public/assets/tools/turborepo.svg';
+import { Container } from 'Atoms/Container';
+import { Section } from 'Atoms/Section';
 
 import data from '../data/aman_ullah_resume_data';
-import { TypedTalkAbout } from './_components/TypedTalkAbout';
+import { contactLinks, cvDownload } from '../data/site';
+import { currentJob, featuredProjects, jobs, projects } from '../data/work';
 
 export const metadata: Metadata = {
 	title: { absolute: data.textContent.homePage.title },
@@ -25,100 +17,97 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-	// The resume data file isn't typed as IJob[] (extra keys, looser company
-	// shape); the Pages Router version relied on getStaticProps skipping this
-	// check. The Job component only reads the fields that are present.
-	const jobs = data.work as unknown as IJob[];
-	const projects = data.projects;
+	const { hero } = data.textContent;
 
 	return (
-		<>
-			<section id="home" className="h-full">
-				<Container>
-					<h1
-						className="headline mt-20 text-3xl md:text-5xl lg:text-6xl"
-						dangerouslySetInnerHTML={
-							{ __html: data.textContent.introduction.site } as any
-						}
-					></h1>
-					<p className="my-8 text-lg">
-						<span
-							className="my-8 text-lg"
-							dangerouslySetInnerHTML={
-								{ __html: data.textContent.shortDescription.site } as any
-							}
-						></span>{' '}
-						<TypedTalkAbout strings={data.textContent.talkAbout} />.
-					</p>
-				</Container>
-			</section>
-			<section id="tools" className="my-40">
-				<Container>
-					<h2 className="headline text-xl md:text-2xl lg:text-3xl mt-24 text-center">
-						Some of my favourite tools
-					</h2>
-
-					<div className="flex flex-wrap items-center justify-center max-w-5xl mt-8 mx-auto gap-x-16 gap-y-8">
-						<LogoReact className="w-20" aria-label="React.js" />
-						<LogoNext className="w-32" aria-label="Next.js" />
-						<LogoStorybook className="w-32 md:w-40" aria-label="Storybook" />
-						<LogoWebpack className="w-48 md:w-40" aria-label="Webpack" />
-						<LogoTurboPack className="w-60 md:w-60" aria-label="Turbo Pack" />
-						<LogoFigma className="w-8" aria-label="Figma" />
-						<LogoTurboRepo className="w-60 md:w-60" aria-label="Turbo Repo" />
-					</div>
-				</Container>
+		<Container>
+			<section className="pb-10 pt-14 md:pb-16 md:pt-24">
+				<h1 className="max-w-[15ch] text-display font-bold">{hero.headline}</h1>
+				<p className="mt-8 max-w-measure text-lg md:text-xl">{hero.intro}</p>
+				<div className="mt-10 flex flex-wrap gap-3">
+					<Button href={`mailto:${data.basics.email}`} variant="primary">
+						Email me
+					</Button>
+					<Button href={cvDownload.href} download={cvDownload.filename}>
+						Download CV
+					</Button>
+				</div>
 			</section>
 
-			<section>
-				<Container>
-					<h1 className="headline text-3xl md:text-5xl lg:text-6xl pb-8 mt-8">
-						Experience
-					</h1>
+			<Section title="Career" id="career">
+				<CareerTimeline
+					roles={jobs.map((job) => ({
+						company: job.company.name,
+						jobTitle: job.jobTitle,
+						startDate: job.startDate,
+						endDate: job.endDate,
+					}))}
+				/>
+				<p className="mt-6">
+					<Link href="/about#experience" className="link">
+						Read what I did in each role
+					</Link>
+				</p>
+			</Section>
 
-					<WorkExperience jobs={jobs} />
-				</Container>
-			</section>
-
-			<section id="projects" className="my-40">
-				<Container>
-					<h1 className="headline text-3xl md:text-5xl lg:text-6xl pb-8 mt-8">
-						Case Studies/Projects
-					</h1>
-
-					{projects.map((caseStudy, i) => (
-						<CaseStudy key={caseStudy.slug} {...caseStudy} index={i} />
+			<Section title="Selected work" id="work">
+				<div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+					{featuredProjects.map((project, index) => (
+						<div
+							key={project.slug}
+							className={index === 0 ? 'sm:col-span-2' : undefined}
+						>
+							<CaseStudy {...project} priority={index === 0} />
+						</div>
 					))}
-				</Container>
-			</section>
+				</div>
+				<p className="mt-10">
+					<Link href="/work" className="link">
+						See all {projects.length} projects
+					</Link>
+				</p>
+			</Section>
 
-			<section id="services">
-				<Container>
-					<div className="flex justify-center mt-8">
-						<Button
-							href="mailto:amanullah8225@gmail.com"
-							className="group flex gap-2 whitespace-nowrap mr-4"
-						>
-							<div className="block headline group-hover:text-off-white">
-								Contact Me
-							</div>
-						</Button>
-						<span> </span>
-						<Button
-							href="/Aman-Ullah-Resume-7.pdf"
-							download={true}
-							className="group flex gap-2 whitespace-nowrap"
-						>
-							<div className="w-6 text-blue-500 group-hover:text-off-white dark:text-purple-500">
-								<Icon icon="DOWNLOAD" />
-							</div>
-							<div className="block headline group-hover:text-off-white">
-								Download my CV
-							</div>
-						</Button>
-					</div>
-				</Container>
-			</section>
-		</>
+			{currentJob && (
+				<Section title="Right now" id="now">
+					<p className="text-heading font-bold">
+						{currentJob.jobTitle} at {currentJob.company.name}
+					</p>
+					<ul className="mt-5 max-w-measure list-disc space-y-1.5 pl-5 marker:text-muted">
+						{currentJob.summary
+							.filter((line) => !line.hidden)
+							.slice(0, 4)
+							.map((line) => (
+								<li key={line.text}>{line.text}</li>
+							))}
+					</ul>
+				</Section>
+			)}
+
+			<Section title="Get in touch" id="contact">
+				<a
+					href={`mailto:${data.basics.email}`}
+					className="link text-[clamp(1.35rem,6.2vw,3.5rem)] font-bold leading-tight tracking-tight"
+				>
+					{data.basics.email}
+				</a>
+				<ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+					{contactLinks
+						.filter((link) => link.label !== 'Email')
+						.map(({ label, href }) => (
+							<li key={label}>
+								<a
+									href={href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="transition-colors hover:text-ink"
+								>
+									{label}
+								</a>
+							</li>
+						))}
+				</ul>
+			</Section>
+		</Container>
 	);
 }

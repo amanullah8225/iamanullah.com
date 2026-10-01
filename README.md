@@ -1,41 +1,52 @@
-# Aman Ullah Portfolio
+# iamanullah.com
 
-[![Aman Ullah - Senior Software Engineer and Consultant]
+Portfolio and resume site for Aman Ullah, built with Next.js (App Router), TypeScript and Tailwind CSS. Every page is static. All content comes from one data file, so the site and the resume layouts never disagree.
 
-This is my portfolio website, proudly built with [Next.js](https://nextjs.org/), [TypeScript](https://www.typescriptlang.org/), [Tailwind](https://tailwindcss.com/). The content is managed through [GraphCMS](https://graphcms.com/) and accessed via GraphQL endpoints using [Apollo Client](https://www.apollographql.com/).
+## Running it
 
-Previously I built my website using Gatsby, but decided to move over to Next.js due to their major improvements that make it my first choice, not only for applications, but also for websites now.
+```sh
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # production build
+pnpm test       # Jest
+pnpm lint
+pnpm type-check
+```
 
-This project is a constant work in progress, so if you find any bugs, typos or other errors, please feel free to open an issue or pull request. This project is open source, so please feel free to fork and adapt for your own projects (credit would be appreciated).
+Node 22 and pnpm 10 are expected (see `package.json`).
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/@amanullah8225/portfolio)](https://github.com/@amanullah8225/portfolio/releases)
+## Where things live
 
-## Getting this project up and running
+| What | Where |
+| --- | --- |
+| Resume content, jobs, projects, page copy | `src/data/aman_ullah_resume_data.ts` |
+| Navigation, contact links, CV download | `src/data/site.ts` |
+| Stack page grouping | `src/data/stack.ts` |
+| Resume layouts | `src/components/templates/Resume/`, listed in `src/data/resumeVariants.tsx` |
+| Colour tokens (light and dark) | `src/styles/index.css` |
+| Type scale, spacing, Tailwind theme | `tailwind.config.js` |
+| Font (Basier Circle) | `src/app/fonts/`, loaded in `src/app/layout.tsx` |
 
-1.  **Fork or Clone**
+## Project screenshots
 
-    Fork or clone this project from Github to get your own copy of it.
+Each project in the data file has a `cover` with a `kind`:
 
-1.  **Start developing.**
+- `project`: a screenshot of the delivered work. Use this for real screenshots.
+- `live-site`: the client's site as it looks today, which may not be the work itself. Add a `caption` saying so.
+- `placeholder`: a stand-in image from `public/assets/work/<slug>.svg`.
 
-    Navigate into your new site’s directory and start it up.
+To replace a placeholder, put the screenshot in `public/assets/work/`, then update that project's `cover.src`, `width`, `height` and set `kind: 'project'`. A 1440 by 900 image fits the cards best.
 
-    ```sh
-    cd portfolio/
-    pnpm dev
-    ```
+`node scripts/capture-screenshots.mjs` re-captures the live-site screenshots with a local Chrome.
 
-1.  **Open the source code and start editing!**
+## Resume PDFs
 
-    Your site is now running at `http://localhost:3000`!
+The download button on each resume layout serves a static PDF from `public/downloads/`. Regenerate them whenever the resume data changes, then commit the files:
 
-    Open the `portfolio` directory in your code editor of choice and edit `src/pages/index.tsx`. Save your changes and the browser will update in real time!
+```sh
+pnpm build && pnpm resume:pdf
+```
 
-## Learn More
+The script starts the built site on a spare port and prints each layout with a local Chrome. Set `PUPPETEER_EXECUTABLE_PATH` if Chrome is not in a standard location.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The main "Download CV" button serves `public/Aman-Ullah-Resume-7.pdf`, which is maintained by hand.

@@ -3,7 +3,7 @@
 exports[`Container renders correctly 1`] = `
 <div>
   <div
-    class="mx-auto w-full px-4 md:max-w-5xl"
+    class="mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10"
   >
     Content
   </div>

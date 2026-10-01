@@ -1,106 +1,81 @@
-const { spacing, fontFamily } = require('tailwindcss/defaultTheme');
+const { fontFamily } = require('tailwindcss/defaultTheme');
+
+// Colors are CSS variables (see src/styles/index.css) so one class works in
+// both themes: `text-ink` is navy on paper in light mode and pale on deep
+// blue-grey in dark mode.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {
 	content: [
 		'./src/app/**/*.tsx',
 		'./src/components/**/*.tsx',
+		'./src/data/**/*.tsx',
 		'./src/utils/**/*.tsx',
 	],
 	darkMode: 'class',
 	theme: {
 		extend: {
 			colors: {
-				'blue-start': '#00BAFF',
-				'blue-stop': '#063EF9',
-				'purple-start': '#945BF1',
-				'purple-middle': '#BB48BF',
-				'purple-stop': '#F67E4D',
-				'off-black': '#14142B',
-				'off-white': '#FCFCFC',
-				grey: {
-					0: '#FFFFFF',
-					100: '#FCFCFC',
-					200: '#F7F7FC',
-					300: '#EFF0F7',
-					400: '#D9DBE9',
-					500: '#A0A3BD',
-					600: '#6E7191',
-					700: '#4E4B66',
-					800: '#262338',
-					900: '#14142B',
-				},
+				paper: token('paper'),
+				surface: token('surface'),
+				ink: token('ink'),
+				muted: token('muted'),
+				line: token('line'),
+				accent: token('accent'),
+				'accent-soft': token('accent-soft'),
 			},
 			fontFamily: {
-				sans: ["'Basier Circle'", ...fontFamily.sans],
+				sans: ['var(--font-basier)', ...fontFamily.sans],
 			},
-			listStyleType: {
-				disc: 'disc',
-				decimal: 'decimal',
+			fontSize: {
+				// Display sizes scale with the viewport between a phone and a
+				// wide desktop. Tight leading and negative tracking keep the
+				// big set lines reading as one block.
+				display: [
+					'clamp(2.6rem, 1.4rem + 5.6vw, 5.75rem)',
+					{ lineHeight: '0.98', letterSpacing: '-0.035em' },
+				],
+				title: [
+					'clamp(2rem, 1.3rem + 3vw, 3.5rem)',
+					{ lineHeight: '1.04', letterSpacing: '-0.03em' },
+				],
+				heading: [
+					'clamp(1.4rem, 1.15rem + 1vw, 1.875rem)',
+					{ lineHeight: '1.15', letterSpacing: '-0.02em' },
+				],
 			},
-			typography: (theme) => ({
+			maxWidth: {
+				page: '76rem',
+				measure: '62ch',
+			},
+			gridTemplateColumns: {
+				// Section name on the left, content on the right.
+				sheet: '13rem minmax(0, 1fr)',
+			},
+			keyframes: {
+				grow: {
+					from: { transform: 'scaleX(0)' },
+					to: { transform: 'scaleX(1)' },
+				},
+			},
+			animation: {
+				grow: 'grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both',
+			},
+			typography: {
 				DEFAULT: {
 					css: {
-						'--tw-prose-body': theme('colors.grey.900'),
-						a: {
-							color: theme('colors.grey.900'),
-							'&:hover': {
-								color: theme('colors.grey.700'),
-							},
-							code: { color: theme('colors.blue.400') },
-						},
-						'h2,h3,h4': {
-							'scroll-margin-top': spacing[32],
-						},
-						thead: {
-							borderBottomColor: theme('colors.grey.200'),
-						},
-						code: { color: theme('colors.pink.500') },
-						'blockquote p:first-of-type::before': false,
-						'blockquote p:last-of-type::after': false,
+						'--tw-prose-body': 'rgb(var(--ink) / 0.88)',
+						'--tw-prose-headings': 'rgb(var(--ink))',
+						'--tw-prose-bold': 'rgb(var(--ink))',
+						'--tw-prose-links': 'rgb(var(--accent))',
+						'--tw-prose-bullets': 'rgb(var(--muted))',
+						'--tw-prose-hr': 'rgb(var(--line))',
+						maxWidth: '62ch',
+						fontSize: '1.0625rem',
+						lineHeight: '1.65',
 					},
 				},
-				invert: {
-					css: {
-						'--tw-prose-body': theme('colors.grey.200'),
-						a: {
-							color: theme('colors.blue.400'),
-							'&:hover': {
-								color: theme('colors.blue.600'),
-							},
-							code: { color: theme('colors.blue.400') },
-						},
-						blockquote: {
-							borderLeftColor: theme('colors.grey.700'),
-							color: theme('colors.grey.300'),
-						},
-						'h2,h3,h4': {
-							color: theme('colors.grey.100'),
-							'scroll-margin-top': spacing[32],
-						},
-						hr: { borderColor: theme('colors.grey.700') },
-						ol: {
-							li: {
-								'&:before': { color: theme('colors.grey.500') },
-							},
-						},
-						ul: {
-							li: {
-								'&:before': { backgroundColor: theme('colors.grey.500') },
-							},
-						},
-						strong: { color: theme('colors.grey.100') },
-						thead: {
-							color: theme('colors.grey.100'),
-							borderBottomColor: theme('colors.grey.600'),
-						},
-						tbody: {
-							tr: {
-								borderBottomColor: theme('colors.grey.700'),
-							},
-						},
-					},
-				},
-			}),
+			},
 		},
 	},
 	plugins: [require('@tailwindcss/typography')],

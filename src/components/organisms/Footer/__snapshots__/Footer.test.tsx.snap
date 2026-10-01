@@ -3,65 +3,49 @@
 exports[`Footer renders correctly 1`] = `
 <div>
   <footer
-    class="flex justify-between mt-8 md:mt-20 px-4 md:px-20 py-8"
+    class="mt-10 py-10 text-muted"
   >
-    <span>
-      © 
-      2022
-       Aman Ullah
-    </span>
-    <ul
-      class="flex gap-6"
+    <div
+      class="mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
     >
-      <li
-        class="w-6 h-6 opacity-70 hover:opacity-100 transition"
+      <p>
+        © 
+        2026
+         Aman Ullah, Dhaka
+      </p>
+      <ul
+        class="flex flex-wrap gap-x-6 gap-y-2"
       >
-        <a
-          href="https://www.github.com/@amanullah8225"
-          rel="noopener noreferrer"
-          target="_blank"
-          title="Github"
-        >
-          <svg />
-        </a>
-      </li>
-      <li
-        class="w-6 h-6 opacity-70 hover:opacity-100 transition"
-      >
-        <a
-          href="https://www.linkedin.com/in/amanullah8225"
-          rel="noopener noreferrer"
-          target="_blank"
-          title="LinkedIn"
-        >
-          <svg />
-        </a>
-      </li>
-      <li
-        class="w-6 h-6 opacity-70 hover:opacity-100 transition"
-      >
-        <a
-          href="https://twitter.com/@amanullah8225"
-          rel="noopener noreferrer"
-          target="_blank"
-          title="Twitter"
-        >
-          <svg />
-        </a>
-      </li>
-      <li
-        class="w-6 h-6 opacity-70 hover:opacity-100 transition"
-      >
-        <a
-          href="https://www.instagram.com/@amanullah8225"
-          rel="noopener noreferrer"
-          target="_blank"
-          title="Instagram"
-        >
-          <svg />
-        </a>
-      </li>
-    </ul>
+        <li>
+          <a
+            class="transition-colors hover:text-ink"
+            href="mailto:amanullah8225@gmail.com"
+          >
+            Email
+          </a>
+        </li>
+        <li>
+          <a
+            class="transition-colors hover:text-ink"
+            href="https://www.linkedin.com/in/amanullah8225/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            class="transition-colors hover:text-ink"
+            href="https://github.com/amanullah8225"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
   </footer>
 </div>
 `;

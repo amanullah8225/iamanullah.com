@@ -3,7 +3,8 @@
 exports[`Button renders Button correctly 1`] = `
 <div>
   <button
-    class="block gradient-border transition transition-300 rounded-md px-4 py-2 headline hover:gradient-bg hover:text-off-white"
+    class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-base font-bold leading-none transition-colors border border-line text-ink hover:border-ink"
+    type="button"
   >
     Button
   </button>
@@ -13,7 +14,7 @@ exports[`Button renders Button correctly 1`] = `
 exports[`Button renders Link correctly 1`] = `
 <div>
   <a
-    class="block gradient-border transition transition-300 rounded-md px-4 py-2 headline hover:gradient-bg hover:text-off-white"
+    class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-base font-bold leading-none transition-colors border border-line text-ink hover:border-ink"
     href="/"
   >
     Button Link

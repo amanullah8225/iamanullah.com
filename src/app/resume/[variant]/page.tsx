@@ -1,10 +1,14 @@
-/* eslint-disable sort-imports */
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { Button } from 'Atoms/Button';
 import { Container } from 'Atoms/Container';
-import { getResumeVariant, resumeVariants } from 'src/data/resumeVariants';
+import {
+	getResumeVariant,
+	resumePdfPath,
+	resumeVariants,
+} from 'src/data/resumeVariants';
 import { getResumeViewModel } from 'Utils/resume';
 
 import { PrintButton } from './PrintButton';
@@ -30,6 +34,7 @@ export async function generateMetadata({
 	return {
 		title: `Resume (${variant.label})`,
 		description: data.summary,
+		alternates: { canonical: `/resume/${slug}` },
 	};
 }
 
@@ -48,16 +53,15 @@ export default async function ResumeVariantPage({
 	return (
 		<>
 			<Container>
-				<div className="mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
-					<Button href="/resume" className="text-sm">
-						← All formats
-					</Button>
+				<div className="flex flex-wrap items-center justify-between gap-4 pb-8 pt-6 print:hidden">
+					<Link
+						href="/resume"
+						className="text-muted transition-colors hover:text-ink"
+					>
+						All layouts
+					</Link>
 					<div className="flex flex-wrap gap-3">
-						<Button
-							href={`/api/resume-pdf?variant=${slug}`}
-							download={true}
-							className="text-sm"
-						>
+						<Button href={resumePdfPath(slug)} download variant="primary">
 							Download PDF
 						</Button>
 						<PrintButton />

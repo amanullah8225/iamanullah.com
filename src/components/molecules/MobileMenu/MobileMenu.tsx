@@ -1,60 +1,60 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import { NavigationItem } from 'Atoms/NavigationItem';
-import { navItems } from 'Organisms/Header';
-import { ThemeToggle } from 'Atoms/ThemeToggle';
+import { navItems } from 'src/data/site';
 
-export interface MobileMenuProps {
-	isOpen: boolean;
-}
+const MobileMenu = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const pathname = usePathname();
 
-const MobileMenu = ({ isOpen }: MobileMenuProps) => {
-	const navigationVariants = {
-		hidden: { opacity: 0, x: -50 },
-		visible: (custom: number) => ({
-			opacity: 1,
-			x: 0,
-			transition: { delay: custom },
-		}),
-	};
+	// Close after navigating.
+	useEffect(() => setIsOpen(false), [pathname]);
+
+	useEffect(() => {
+		if (!isOpen) return;
+		document.body.style.overflow = 'hidden';
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') setIsOpen(false);
+		};
+		window.addEventListener('keydown', onKeyDown);
+		return () => {
+			document.body.style.overflow = '';
+			window.removeEventListener('keydown', onKeyDown);
+		};
+	}, [isOpen]);
 
 	return (
-		<AnimatePresence>
-			{isOpen ? (
-				<motion.div
-					className="fixed md:hidden z-40 transition-all duration-700 delay-100 ease-in-out bg-gradient-to-b from-grey-200 dark:from-grey-900 to-transparent backdrop-blur-xl w-screen p-4 gap-12 top-0 h-screen"
-					initial={{ opacity: 0, y: '-50%', x: 0 }}
-					animate={{ opacity: 1, y: 0, x: 0 }}
-					exit={{ opacity: 0, y: '-50%' }}
-					transition={{ duration: 0, delay: 0 }}
-				>
-					<ul className="flex flex-col justify-center align-center text-center gap-4 h-full">
-						{navItems.map(({ href, title }, i) => (
-							<NavigationItem
-								href={href}
-								title={title}
-								key={href}
-								variants={navigationVariants}
-								initial="hidden"
-								animate="visible"
-								customDelay={0.5 + (i + 1) * 0.1}
-							/>
-						))}
-						<motion.li
-							className="flex justify-center mt-12"
-							variants={navigationVariants}
-							initial="hidden"
-							animate="visible"
-							custom={0.5 + (navItems.length + 1) * 0.1}
-						>
-							<ThemeToggle />
-						</motion.li>
-					</ul>
-				</motion.div>
-			) : null}
-		</AnimatePresence>
+		<div className="md:hidden">
+			<button
+				type="button"
+				aria-expanded={isOpen}
+				aria-controls="mobile-menu"
+				onClick={() => setIsOpen((open) => !open)}
+				className="relative z-50 rounded-md px-3 py-2 font-bold"
+			>
+				{isOpen ? 'Close' : 'Menu'}
+			</button>
+			<nav
+				id="mobile-menu"
+				aria-label="Main"
+				hidden={!isOpen}
+				className="fixed inset-x-0 bottom-0 top-20 z-40 bg-paper px-4 pt-6 sm:px-6"
+			>
+				<ul className="flex flex-col gap-1 text-title">
+					{navItems.map(({ href, title }) => (
+						<NavigationItem
+							key={href}
+							href={href}
+							title={title}
+							className="block py-2 font-bold"
+						/>
+					))}
+				</ul>
+			</nav>
+		</div>
 	);
 };
 

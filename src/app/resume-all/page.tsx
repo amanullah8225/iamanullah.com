@@ -1,4 +1,3 @@
-/* eslint-disable sort-imports */
 import { Metadata } from 'next';
 
 import { Container } from 'Atoms/Container';
@@ -15,11 +14,11 @@ export default function ResumeAllPage() {
 
 	return (
 		<>
-			<Container>
-				<h1 className="headline mt-8 text-3xl md:text-5xl">All Resume Formats</h1>
-				<p className="mt-4 max-w-2xl">
-					Every format, stacked one after another. Each one starts on its own
-					page when printed.
+			<Container className="pt-14 print:hidden md:pt-20">
+				<h1 className="text-title font-bold">All resume layouts</h1>
+				<p className="mt-6 max-w-measure text-lg">
+					Every layout, one after another. Each starts on a new page when
+					printed.
 				</p>
 			</Container>
 
@@ -31,9 +30,9 @@ export default function ResumeAllPage() {
 					}
 				>
 					<Container>
-						<p className="mt-12 mb-4 text-sm font-semibold uppercase tracking-widest text-grey-500 print:hidden">
+						<h2 className="mb-4 mt-16 text-heading font-bold print:hidden">
 							{label}
-						</p>
+						</h2>
 					</Container>
 					<Component data={data} />
 				</div>

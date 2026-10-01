@@ -3,31 +3,28 @@
 exports[`ThemeToggle renders correctly 1`] = `
 <div>
   <button
-    aria-label="Toggle Dark Mode"
-    class="p-2 bg-transparent border-2 border-grey-300 dark:border-grey-700 rounded-full dark:bg-transparent flex items-center justify-center hover:ring-2 hover:ring-offset-2 ring-grey-300 dark:hover:ring-2 dark:hover:ring-offset-2 dark:ring-grey-200 transition-all"
+    aria-label="Switch to dark theme"
+    class="flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
     type="button"
   >
     <svg
-      class="w-5 h-5 text-grey-800 dark:text-grey-200"
+      aria-hidden="true"
+      class="h-5 w-5"
       fill="none"
       stroke="currentColor"
+      stroke-width="1.75"
       viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
     >
+      <circle
+        cx="12"
+        cy="12"
+        r="8.5"
+      />
       <path
-        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        d="M12 3.5a8.5 8.5 0 0 1 0 17z"
+        fill="currentColor"
       />
     </svg>
-    <span
-      class="md:hidden"
-    >
-      Switch to 
-      dark
-       mode
-    </span>
   </button>
 </div>
 `;

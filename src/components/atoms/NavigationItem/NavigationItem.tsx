@@ -3,47 +3,33 @@
 import classNames from 'classnames';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, Variants } from 'framer-motion';
 
 export interface NavigationItemProps {
 	href: string;
 	title: string;
-	variants: Variants;
-	initial: string;
-	animate: string;
-	customDelay: number;
+	className?: string;
 }
 
-const NavigationItem = ({
-	href,
-	title,
-	variants,
-	initial,
-	animate,
-	customDelay,
-}: NavigationItemProps) => {
+const NavigationItem = ({ href, title, className }: NavigationItemProps) => {
 	const pathname = usePathname();
 	const isActive = !!pathname && pathname.startsWith(href);
 
 	return (
-		<motion.li
-			variants={variants}
-			initial={initial}
-			animate={animate}
-			custom={customDelay}
-		>
+		<li>
 			<Link
 				href={href}
+				aria-current={isActive ? 'page' : undefined}
 				className={classNames(
+					'transition-colors hover:text-ink',
 					isActive
-						? 'font-bold text-off-black dark:text-off-white'
-						: 'font-medium text-grey-700 md:text-grey-500 hover:text-off-black dark:hover:text-off-white',
-					'md:underlined transition relative block whitespace-nowrap text-2xl md:text-lg'
+						? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
+						: 'text-muted',
+					className
 				)}
 			>
 				{title}
 			</Link>
-		</motion.li>
+		</li>
 	);
 };
 

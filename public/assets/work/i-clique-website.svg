@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Placeholder for a i-clique screenshot">
+  <rect width="1440" height="900" fill="#DCE2E7"/>
+  <g stroke="#B7C1CA" stroke-width="2">
+    <path d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440"/>
+    <path d="M240 0V900M480 0V900M720 0V900M960 0V900M1200 0V900"/>
+  </g>
+  <rect x="120" y="330" width="1200" height="240" fill="#DCE2E7"/>
+  <text x="140" y="440" font-family="Helvetica Neue, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#17212B">i-clique</text>
+  <text x="144" y="510" font-family="Helvetica Neue, Arial, sans-serif" font-size="36" fill="#56626F">Website and WordPress theme. Screenshot to be added.</text>
+</svg>

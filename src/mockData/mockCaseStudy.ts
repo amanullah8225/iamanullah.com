@@ -7,7 +7,6 @@ export const mockCaseStudy: ICaseStudy = {
 	seoDescription: 'Some SEO description',
 	client: {
 		name: 'Holland & Barrett',
-		logo: 'https://media.graphcms.com/CzdmdudMQ4mUl4OQJQS2',
 	},
 	content: '',
 	technologies: [
@@ -21,9 +20,11 @@ export const mockCaseStudy: ICaseStudy = {
 		'Jest',
 		'Cypress',
 	],
-	primaryImage: 'https://media.graphcms.com/1WO5SPTlRd2KnNrJH0hF',
-	secondaryImages: [
-		'https://media.graphcms.com/A925zBXITvGXd25ICydM',
-		'https://media.graphcms.com/sVY8ZHnBSHiZeeVjFS3f',
-	],
+	outcome: 'Rebuilt the subscriptions flow end to end.',
+	cover: {
+		src: '/assets/work/pharma71-medicine-delivery-platform.svg',
+		width: 1440,
+		height: 900,
+		kind: 'placeholder',
+	},
 };

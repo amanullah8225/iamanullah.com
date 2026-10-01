@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 
+import { Button } from 'Atoms/Button';
 import { Container } from 'Atoms/Container';
 
 export default function Error({
@@ -17,19 +18,18 @@ export default function Error({
 	}, [error]);
 
 	return (
-		<Container>
-			<div className="flex flex-col items-center justify-center py-32 text-center">
-				<p className="headline text-4xl md:text-6xl">Something went wrong</p>
-				<h1 className="mt-4 text-lg md:text-xl">
-					An unexpected error occurred while rendering this page.
-				</h1>
-				<button
-					type="button"
-					onClick={reset}
-					className="mt-8 gradient-border rounded-md px-4 py-2 headline hover:gradient-bg hover:text-off-white"
-				>
-					Try again
-				</button>
+		<Container className="pb-10 pt-20 md:pt-28">
+			<h1 className="max-w-[18ch] text-title font-bold">
+				This page failed to load.
+			</h1>
+			<p className="mt-6 max-w-measure text-lg">
+				Something broke while rendering it. Try loading it again, or email me if
+				it keeps happening.
+			</p>
+			<div className="mt-8">
+				<Button onClick={reset} variant="primary">
+					Load the page again
+				</Button>
 			</div>
 		</Container>
 	);

@@ -1,33 +1,27 @@
-import { SocialIcons } from 'Molecules/SocialIcons';
+import { Container } from 'Atoms/Container';
+import { contactLinks } from 'src/data/site';
 
 const Footer = () => {
 	return (
-		<footer className="flex justify-between mt-8 md:mt-20 px-4 md:px-20 py-8">
-			<span>&copy; {new Date().getFullYear()} Aman Ullah</span>
-			<SocialIcons
-				profiles={[
-					{
-						name: 'Github',
-						url: 'https://www.github.com/amanullah8225',
-						icon: 'GITHUB',
-					},
-					{
-						name: 'LinkedIn',
-						url: 'https://www.linkedin.com/in/amanullah8225',
-						icon: 'LINKEDIN',
-					},
-					// {
-					// 	name: 'Twitter',
-					// 	url: 'https://twitter.com/amanullah8225',
-					// 	icon: 'TWITTER',
-					// },
-					// {
-					// 	name: 'Instagram',
-					// 	url: 'https://www.instagram.com/@amanullah8225',
-					// 	icon: 'INSTAGRAM',
-					// },
-				]}
-			/>
+		<footer className="mt-10 py-10 text-muted">
+			<Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+				<p>&copy; {new Date().getFullYear()} Aman Ullah, Dhaka</p>
+				<ul className="flex flex-wrap gap-x-6 gap-y-2">
+					{contactLinks.map(({ label, href }) => (
+						<li key={label}>
+							<a
+								href={href}
+								className="transition-colors hover:text-ink"
+								{...(href.startsWith('http')
+									? { target: '_blank', rel: 'noopener noreferrer' }
+									: {})}
+							>
+								{label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</Container>
 		</footer>
 	);
 };

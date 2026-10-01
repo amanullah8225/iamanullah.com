@@ -1,34 +1,22 @@
-import classNames from 'classnames';
 import { IEducation } from '@types';
 
 import { School } from 'Molecules/School';
 
 export interface EducationProps {
-	education: IEducation[];
+	education: Array<IEducation & { hidden?: boolean }>;
 }
 
 const Education = ({ education }: EducationProps) => {
 	return (
-		<>
-			{education.map(({ area, date, institute }, index: number) => (
-				<div
-					className={classNames(
-						'flex transition-all transform md:hover:scale-[1.01]',
-						{
-							'justify-end': index % 2 !== 0,
-						}
-					)}
-					key={area}
-				>
-					<School
-						course={area}
-						date={`${date}`}
-						institute={institute}
-						technologies={[]}
-					/>
-				</div>
-			))}
-		</>
+		<ul className="space-y-6">
+			{education
+				.filter((entry) => !entry.hidden)
+				.map(({ course, date, institute }) => (
+					<li key={`${institute.name} ${course}`}>
+						<School course={course} date={date} institute={institute} />
+					</li>
+				))}
+		</ul>
 	);
 };
 

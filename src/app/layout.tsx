@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import localFont from 'next/font/local';
+import { Metadata, Viewport } from 'next';
 import { ReactNode } from 'react';
 import Script from 'next/script';
 
@@ -7,6 +8,32 @@ import { Layout } from 'Templates/Layout';
 import data, { site_full_url } from '../data/aman_ullah_resume_data';
 
 import { Providers } from './providers';
+
+const basier = localFont({
+	src: [
+		{ path: './fonts/basier-circle-normal.woff2', weight: '400' },
+		{
+			path: './fonts/basier-circle-normal-italic.woff2',
+			weight: '400',
+			style: 'italic',
+		},
+		{ path: './fonts/basier-circle-bold.woff2', weight: '700' },
+		{
+			path: './fonts/basier-circle-bold-italic.woff2',
+			weight: '700',
+			style: 'italic',
+		},
+	],
+	variable: '--font-basier',
+	display: 'swap',
+});
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: '(prefers-color-scheme: light)', color: '#EDF0F2' },
+		{ media: '(prefers-color-scheme: dark)', color: '#121A21' },
+	],
+};
 
 const OG_IMAGE = 'https://iamanullah.com/assets/aman-ullah-og.jpg';
 
@@ -76,8 +103,8 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en-GB">
-			<body className="antialiased bg-grey-200 text-off-black dark:bg-off-black dark:text-off-white print:bg-white print:text-off-black">
+		<html lang="en-GB" className={basier.variable} suppressHydrationWarning>
+			<body className="bg-paper font-sans text-ink antialiased print:bg-white print:text-black">
 				<Providers>
 					<Layout>{children}</Layout>
 				</Providers>

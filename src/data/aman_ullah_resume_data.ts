@@ -68,6 +68,18 @@ const aman_ullah_resume_data = {
 		introduction: {
 			site: "Hey, I'm Aman Ullah",
 		},
+		hero: {
+			headline: 'I build booking platforms and the design systems behind them.',
+			intro:
+				"I'm a senior full stack developer with ten years in React, Next.js and Node.js. I spent six years at ShareTrip leading the frontend for flights, hotels and visas. Now I work remotely from Dhaka for Oxford Sustainable, a UK company.",
+		},
+		about: [
+			"I've been building for the web since 2014, starting with WordPress themes and hand-coded sites for clients in Dhaka. The work grew into React apps, then booking platforms, then the teams that build them.",
+			'At ShareTrip I led five frontend engineers for three years. We rebuilt the B2C and B2B platforms several times, ending on Next.js and TypeScript, and built a design system that let the team ship flights, hotels, visas, holidays and tours without the UI drifting apart.',
+			'Leading a team meant spending as much time on the systems around the frontend as on the frontend itself, which is what pulled me toward Node.js and Express. At Oxford Sustainable I now work across the stack: the Next.js front end, an internal design system, the admin APIs, and a MERN mailing system with dynamic templates.',
+			'I care about code that is easy to test and UI that stays consistent as a product grows, which is why design systems and end-to-end tests with Jest and Playwright show up in most of my roles.',
+		],
+		languages: ['Bengali', 'English'],
 		jobTitleDescription: {
 			site: 'Senior Full Stack Developer | React, Next.js & Node.js',
 		},
@@ -78,7 +90,8 @@ const aman_ullah_resume_data = {
 	},
 	basics: {
 		name: site_owner_name,
-		label: 'Senior Full Stack Developer | React | Next.js | Node.js | TypeScript',
+		label:
+			'Senior Full Stack Developer | React | Next.js | Node.js | TypeScript',
 		image: '',
 		email: site_owner_email,
 		phone: site_owner_phoneNumber,
@@ -408,6 +421,21 @@ const aman_ullah_resume_data = {
 			id: 'oxford-sustainable-b2c',
 			slug: 'oxford-sustainable-b2c-platform-architecture',
 			title: 'Modernizing the Oxford Sustainable B2C Platform & Internal Tools',
+			outcome:
+				'Rebuilt the B2C site in Next.js, then added an internal design system and a MERN email engine.',
+			period: '2024 to now',
+			featured: true,
+			cover: {
+				src: '/assets/case-studies/oxford-sustainable-main.png',
+				width: 1200,
+				height: 700,
+				kind: 'live-site',
+				caption: "Oxford Sustainable's live sign-up page.",
+			},
+			gallery: [
+				'/assets/case-studies/oxford-sustainable-top.png',
+				'/assets/case-studies/oxford-sustainable-bottom.png',
+			],
 			seoDescription:
 				"Discover how I redesigned Oxford Sustainable's B2C platforms and internal applications, improving performance and SEO while building a robust design system.",
 			projectUrl: 'https://oxfordsustainable.com/',
@@ -430,11 +458,6 @@ const aman_ullah_resume_data = {
 				'CI/CD',
 				'FinTech Security',
 			],
-			primaryImage: '/assets/case-studies/oxford-sustainable-main.png',
-			secondaryImages: [
-				'/assets/case-studies/oxford-sustainable-top.png',
-				'/assets/case-studies/oxford-sustainable-bottom.png',
-			],
 			content: `<p>At Oxford Sustainable, I was tasked with a comprehensive overhaul of the B2C website and internal tools. The goal was to enhance user experience, improve SEO, and streamline our internal workflows.</p><br/>
 <p>I spearheaded the redesign using <strong>Next.js</strong> and <strong>React</strong>, which immediately yielded significant improvements in page load speeds and organic search visibility. To ensure consistency across our growing ecosystem, I architected a custom internal design system from the ground up.</p><br/>
 <p>Beyond the frontend, I developed a MERN-based auto-promotion mailing system with a dynamic email templating engine, greatly reducing the marketing team's operational overhead. I also integrated the latest HubSpot APIs to enhance lead generation tracking. Quality was ensured through rigorous end-to-end testing with Jest and Playwright, resulting in a highly stable, high-performance platform.</p>`,
@@ -443,6 +466,21 @@ const aman_ullah_resume_data = {
 			id: 'sharetrip-booking',
 			slug: 'sharetrip-scalable-booking-platform',
 			title: "Scaling ShareTrip's Travel Booking Platforms",
+			outcome:
+				'Led five engineers on the booking front end behind 600M BDT in monthly sales.',
+			period: '2018 to 2024',
+			featured: true,
+			cover: {
+				src: '/assets/case-studies/sharetrip-main.png',
+				width: 1200,
+				height: 700,
+				kind: 'live-site',
+				caption: "ShareTrip's live flight search.",
+			},
+			gallery: [
+				'/assets/case-studies/sharetrip-top.png',
+				'/assets/case-studies/sharetrip-bottom.png',
+			],
 			seoDescription:
 				'Learn how I led the frontend development at ShareTrip, scaling the platform to handle 600M BDT in monthly sales and 72K+ active visitors.',
 			projectUrl: 'https://sharetrip.net',
@@ -464,11 +502,6 @@ const aman_ullah_resume_data = {
 				'E2E Testing',
 				'CI/CD',
 			],
-			primaryImage: '/assets/case-studies/sharetrip-main.png',
-			secondaryImages: [
-				'/assets/case-studies/sharetrip-top.png',
-				'/assets/case-studies/sharetrip-bottom.png',
-			],
 			content: `<p>During my 6-year tenure at ShareTrip, the platform evolved into a massive travel ecosystem. I led a team of 5 frontend engineers in developing and scaling the frontend architecture that handled Flights, Hotels, Visas, Holidays, Tours, and Transfers.</p><br/>
 <p>The challenge was managing complex state and massive traffic—handling over <strong>72K+ monthly visitors</strong> and processing <strong>600 million BDT</strong> in monthly sales. To keep the platform fast and maintainable, I led the redesign and rebuild of both B2C and B2B platforms multiple times, ultimately migrating to <strong>Next.js</strong> and <strong>TypeScript</strong> for better UX and developer experience.</p><br/>
 <p>One of the standout features I architected was a dynamic coupon system for B2C users that seamlessly integrated across all booking services. By building an extensive, reusable design system, my team was able to rapidly ship new features without sacrificing UI quality or performance.</p>`,
@@ -477,14 +510,31 @@ const aman_ullah_resume_data = {
 			id: 'uideck-pagebuilder',
 			slug: 'uideck-pagebuilder-template-editor',
 			title: "Building UIdeck's PageBuilder, a Wix-Like Template Editor",
+			outcome:
+				'A Wix-style editor that turns static HTML templates into editable, exportable pages.',
+			featured: true,
+			cover: {
+				src: '/assets/work/uideck-pagebuilder-template-editor.jpg',
+				width: 1440,
+				height: 900,
+				kind: 'live-site',
+				caption:
+					"UIdeck's template marketplace today. The PageBuilder editor itself is not pictured.",
+			},
 			seoDescription:
 				'A drag-and-drop page builder I built for UIdeck, an HTML/Bootstrap/Tailwind template marketplace: a Wix-like editor for their Themeforest-style templates, with inline editing, media management, and zip export.',
 			projectUrl: 'https://uideck.com/',
 			client: {
 				name: 'UIdeck',
 			},
-			technologies: ['React', 'MobX', 'SCSS', 'Webpack', 'Express.js', 'Node.js'],
-			primaryImage: '/assets/case-studies/pagebuilder-main.svg',
+			technologies: [
+				'React',
+				'MobX',
+				'SCSS',
+				'Webpack',
+				'Express.js',
+				'Node.js',
+			],
 			content: `<p>UIdeck builds and sells HTML, Bootstrap, and Tailwind CSS website templates. For them, I built PageBuilder — a tool that takes their Themeforest-style HTML templates and makes them editable, Wix-style, without touching code.</p><br/>
 <p>It supports inline text editing similar to the Medium editor, a media gallery for swapping images in any layer, and custom editing panels for creative sections. Each section is re-orderable and has a changeable background. Finished pages export as a zip containing all the necessary HTML, CSS, JS, and PHP files, ready to drop onto any server. The editor is built with <strong>React</strong> and <strong>MobX</strong>, styled with <strong>SCSS</strong>, and backed by a <strong>Node.js</strong>/<strong>Express.js</strong> API.</p>`,
 		},
@@ -492,6 +542,15 @@ const aman_ullah_resume_data = {
 			id: 'pharma71-medicine-delivery',
 			slug: 'pharma71-medicine-delivery-platform',
 			title: "Building Pharma71's Android App & Dashboard",
+			outcome:
+				'A React Native Android app and an Ant Design admin dashboard for medicine delivery.',
+			period: '2018',
+			cover: {
+				src: '/assets/work/pharma71-medicine-delivery-platform.svg',
+				width: 1440,
+				height: 900,
+				kind: 'placeholder',
+			},
 			seoDescription:
 				'A look back at building the React Native Android app and React dashboard for Pharma71, a medicine delivery service.',
 			client: {
@@ -499,7 +558,6 @@ const aman_ullah_resume_data = {
 				logo: 'pharma71-short',
 			},
 			technologies: ['React', 'Redux', 'Ant Design', 'React Native'],
-			primaryImage: '/assets/case-studies/pharma71-main.svg',
 			content: `<p>At Pharma71, a medicine delivery service, I built the Android app using <strong>React Native</strong> and <strong>Redux</strong>.</p><br/>
 <p>Alongside the app, I wrote the <strong>React</strong> and markup for Pharma71's internal Dashboard, using <strong>Ant Design</strong> for the component library.</p>`,
 		},
@@ -507,20 +565,37 @@ const aman_ullah_resume_data = {
 			id: 'ticketchai-booking',
 			slug: 'ticketchai-ticket-booking-platform',
 			title: "Building TicketChai's Flight Booking Platform",
+			outcome:
+				'Flight search, selection and booking flows on React, Redux and Redux Saga.',
+			period: '2018',
+			cover: {
+				src: '/assets/work/ticketchai-ticket-booking-platform.svg',
+				width: 1440,
+				height: 900,
+				kind: 'placeholder',
+			},
 			seoDescription:
 				'A look back at building a flight booking platform with React, Redux and Redux Saga for TicketChai, a Dhaka-based ticket booking service.',
-			projectUrl: 'https://www.ticketchai.com/',
 			client: {
 				name: 'TicketChai',
 			},
 			technologies: ['React', 'Redux', 'Redux Saga', 'Ant Design'],
-			primaryImage: '/assets/case-studies/ticketchai-main.svg',
 			content: `<p>TicketChai was a Dhaka-based flight booking service and sister concern of Pharma71, where I was formally employed. I built its booking platform using <strong>React</strong>, <strong>Redux</strong> and <strong>Redux Saga</strong> for state and side-effect management, and <strong>Ant Design</strong> for the component library — covering search, selection, and booking flows.</p>`,
 		},
 		{
 			id: 'axisbd-frontend',
 			slug: 'axisbd-frontend-development',
 			title: 'Front End Development for AXIS BD',
+			outcome:
+				'Marketing site front end for an industrial construction company.',
+			cover: {
+				src: '/assets/work/axisbd-frontend-development.jpg',
+				width: 1440,
+				height: 900,
+				kind: 'live-site',
+				caption:
+					'The live site today. It may have changed since I worked on it.',
+			},
 			seoDescription:
 				'Front end development for AXIS BD, an industrial construction and infrastructure company in Bangladesh.',
 			projectUrl: 'http://axisbd.com/',
@@ -528,13 +603,19 @@ const aman_ullah_resume_data = {
 				name: 'AXIS BD',
 			},
 			technologies: ['HTML', 'CSS', 'JavaScript'],
-			primaryImage: '/assets/case-studies/axisbd-main.svg',
 			content: `<p>Built the front end for AXIS BD, an industrial construction and infrastructure company in Bangladesh offering end-to-end building solutions.</p>`,
 		},
 		{
 			id: 'bengal-meat-qurbani',
 			slug: 'bengal-meat-qurbani-campaign',
 			title: "Front End for Bengal Meat's Qurbani Campaign",
+			outcome: 'Seasonal campaign page for a halal meat e-commerce store.',
+			cover: {
+				src: '/assets/work/bengal-meat-qurbani-campaign.svg',
+				width: 1440,
+				height: 900,
+				kind: 'placeholder',
+			},
 			seoDescription:
 				"Front end development for Bengal Meat's Qurbani campaign page, part of their halal meat e-commerce platform.",
 			projectUrl: 'https://bengalmeat.com/qurbani/',
@@ -542,13 +623,21 @@ const aman_ullah_resume_data = {
 				name: 'Bengal Meat',
 			},
 			technologies: ['HTML', 'CSS', 'JavaScript'],
-			primaryImage: '/assets/case-studies/bengalmeat-main.svg',
 			content: `<p>Built the front end for Bengal Meat's Qurbani campaign page, part of their e-commerce platform for ordering halal meat products online.</p>`,
 		},
 		{
 			id: 'ace-advisory-frontend',
 			slug: 'ace-advisory-frontend-development',
 			title: 'Front End Development for ACE Advisory',
+			outcome: 'Front end for an accounting, payroll and tax services firm.',
+			cover: {
+				src: '/assets/work/ace-advisory-frontend-development.jpg',
+				width: 1440,
+				height: 900,
+				kind: 'live-site',
+				caption:
+					'The live site today. It may have changed since I worked on it.',
+			},
 			seoDescription:
 				'Front end development for ACE Advisory, an accounting, payroll, tax and corporate secretarial services firm in Bangladesh.',
 			projectUrl: 'https://aceadvisory.biz/',
@@ -556,35 +645,46 @@ const aman_ullah_resume_data = {
 				name: 'ACE Advisory',
 			},
 			technologies: ['HTML', 'CSS', 'JavaScript'],
-			primaryImage: '/assets/case-studies/aceadvisory-main.svg',
 			content: `<p>Built the front end for ACE Advisory, an accounting, payroll, tax, and corporate secretarial services firm serving businesses in Bangladesh.</p>`,
 		},
 		{
 			id: 'sitar-restaurant-ottawa',
 			slug: 'sitar-indian-restaurant-ottawa',
 			title: 'Front End & WordPress for Sitar Indian Restaurant',
+			outcome:
+				'Front end and a custom WordPress theme for a restaurant in Ottawa.',
+			cover: {
+				src: '/assets/work/sitar-indian-restaurant-ottawa.svg',
+				width: 1440,
+				height: 900,
+				kind: 'placeholder',
+			},
 			seoDescription:
 				"Front end development and WordPress theming for Sitar Indian Restaurant's website in Ottawa, Canada.",
-			projectUrl: 'http://sitarindianrestaurantottawa.ca/',
 			client: {
 				name: 'Sitar Indian Restaurant',
 			},
 			technologies: ['HTML', 'CSS', 'WordPress'],
-			primaryImage: '/assets/case-studies/sitar-main.svg',
 			content: `<p>Built the front end and WordPress theme for Sitar Indian Restaurant's website in Ottawa, Canada.</p>`,
 		},
 		{
 			id: 'i-clique-website',
 			slug: 'i-clique-website',
 			title: 'Front End & WordPress for i-clique',
+			outcome:
+				'Front end and a custom WordPress theme for a small agency site.',
+			cover: {
+				src: '/assets/work/i-clique-website.svg',
+				width: 1440,
+				height: 900,
+				kind: 'placeholder',
+			},
 			seoDescription:
 				"Front end development and WordPress theming for i-clique's website.",
-			projectUrl: 'http://www.i-clique.net',
 			client: {
 				name: 'i-clique',
 			},
 			technologies: ['HTML', 'CSS', 'WordPress'],
-			primaryImage: '/assets/case-studies/iclique-main.svg',
 			content: `<p>Built the front end and WordPress theme for i-clique's website.</p>`,
 		},
 	] as ICaseStudy[],
