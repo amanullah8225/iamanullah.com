@@ -6,6 +6,9 @@ import { site_full_url } from '../data/aman_ullah_resume_data';
 
 // Evaluated once per deploy (module load) so crawlers see a stable value
 // rather than a fresh timestamp on every request.
+// Required by the static export (output: 'export').
+export const dynamic = 'force-static';
+
 const LAST_MODIFIED = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {

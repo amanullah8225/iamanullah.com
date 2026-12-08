@@ -43,3 +43,5 @@ storybook-static
 
 # personal documents (not for the repo)
 Profile (1).pdf
+# cloudflare
+.wrangler

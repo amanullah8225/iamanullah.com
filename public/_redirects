@@ -1,0 +1,3 @@
+/case-studies-projects /work 301
+/case-studies/:slug /work/:slug 301
+/uses /stack 301

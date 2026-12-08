@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "iamanullah",
+	"compatibility_date": "2026-12-01",
+	"routes": [{ "pattern": "iamanullah.com", "custom_domain": true }],
+	// Static-assets-only Worker: no script runs, Cloudflare serves `out/`.
+	"assets": {
+		"directory": "./out",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}

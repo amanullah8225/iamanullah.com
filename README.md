@@ -7,13 +7,19 @@ Portfolio and resume site for Aman Ullah, built with Next.js (App Router), TypeS
 ```sh
 pnpm install
 pnpm dev        # http://localhost:3000
-pnpm build      # production build
+pnpm build      # static export to out/
+pnpm start      # serve out/ locally the way Cloudflare does (wrangler dev)
+pnpm deploy     # build, then deploy to Cloudflare Workers
 pnpm test       # Jest
 pnpm lint
 pnpm type-check
 ```
 
 Node 22 and pnpm 10 are expected (see `package.json`).
+
+## Hosting
+
+The site is a static export (`output: 'export'`) served by a static-assets-only Cloudflare Worker, configured in `wrangler.jsonc`. Redirects live in `public/_redirects` and response headers in `public/_headers`. Images are served as they are (`images.unoptimized`), since a static export has no image server.
 
 ## Where things live
 
@@ -47,6 +53,6 @@ The download button on each resume layout serves a static PDF from `public/downl
 pnpm build && pnpm resume:pdf
 ```
 
-The script starts the built site on a spare port and prints each layout with a local Chrome. Set `PUPPETEER_EXECUTABLE_PATH` if Chrome is not in a standard location.
+The script serves `out/` with `wrangler dev` on a spare port and prints each layout with a local Chrome. Set `PUPPETEER_EXECUTABLE_PATH` if Chrome is not in a standard location.
 
 The main "Download CV" button serves `public/Aman-Ullah-Resume-7.pdf`, which is maintained by hand.
