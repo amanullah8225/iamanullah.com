@@ -19,7 +19,7 @@ Node 22 and pnpm 10 are expected (see `package.json`).
 
 ## Hosting
 
-The site is a static export (`output: 'export'`) served by a static-assets-only Cloudflare Worker, configured in `wrangler.jsonc`. Redirects live in `public/_redirects` and response headers in `public/_headers`. Images are served as they are (`images.unoptimized`), since a static export has no image server.
+The site is a static export (`output: 'export'`) served by a static-assets-only Cloudflare Worker, configured in `wrangler.jsonc`. Redirects live in `public/_redirects` and response headers in `public/_headers`. Images are served as they are (`images.unoptimized`), since a static export has no image server. See [DEPLOYMENT.md](DEPLOYMENT.md) for deploying, DNS and the www redirect.
 
 ## Where things live
 
