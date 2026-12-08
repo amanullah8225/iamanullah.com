@@ -1,3 +1,9 @@
+# 3.8.0
+
+## features
+
+- **hosting:** moves the site from Vercel to Cloudflare Workers as a static export, serves iamanullah.com from the Worker and redirects www to the apex (see `DEPLOYMENT.md`)
+
 # 3.7.0
 
 ## features
