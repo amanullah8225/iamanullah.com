@@ -4,7 +4,8 @@
  * Usage:
  *   pnpm build && pnpm resume:pdf
  *
- * The script starts `next start` on a spare port, prints each /resume/<slug>
+ * The script serves the static export in `out/` with `wrangler dev` on a
+ * spare port, prints each /resume/<slug>
  * page with a local Chrome, then stops the server. Set BASE_URL to print from
  * a server that is already running instead. Run it again whenever the resume
  * data changes, and commit the PDFs.
@@ -45,7 +46,7 @@ let server;
 let baseUrl = process.env.BASE_URL;
 if (!baseUrl) {
 	baseUrl = `http://localhost:${PORT}`;
-	server = spawn('pnpm', ['exec', 'next', 'start', '-p', String(PORT)], {
+	server = spawn('pnpm', ['exec', 'wrangler', 'dev', '--port', String(PORT)], {
 		stdio: 'ignore',
 	});
 	await waitForServer(`${baseUrl}/resume`);

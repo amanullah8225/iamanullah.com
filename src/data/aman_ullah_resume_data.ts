@@ -40,8 +40,7 @@ export const online_presence = [
 export const title = {};
 
 const aman_ullah_resume_data = {
-	potraif_favicon_image:
-		'https://iamanullah.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faman_ullah.305e0bfe.jpg&w=96&q=100',
+	potraif_favicon_image: 'https://iamanullah.com/assets/aman-ullah.jpg',
 	$schema:
 		'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
 	baseDomain: site_base_domain,

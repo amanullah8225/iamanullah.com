@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	poweredByHeader: false,
+	// Every page is static, so the site is exported to `out/` and served as
+	// static assets by a Cloudflare Worker (see wrangler.jsonc).
+	output: 'export',
 	productionBrowserSourceMaps: process.env.NODE_ENV === 'production',
 	webpack(config) {
 		config.module.rules.push({
@@ -12,26 +14,11 @@ const nextConfig = {
 		return config;
 	},
 	images: {
-		dangerouslyAllowSVG: true,
-		contentDispositionType: 'attachment',
-		contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-		qualities: [75, 100],
+		// A static export has no image optimisation server, so images are
+		// served as they are in the repo.
+		unoptimized: true,
 	},
-	async redirects() {
-		return [
-			{
-				source: '/case-studies-projects',
-				destination: '/work',
-				permanent: true,
-			},
-			{
-				source: '/case-studies/:slug',
-				destination: '/work/:slug',
-				permanent: true,
-			},
-			{ source: '/uses', destination: '/stack', permanent: true },
-		];
-	},
+	// Redirects live in public/_redirects, which Cloudflare applies at the edge.
 };
 
 module.exports = nextConfig;

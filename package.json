@@ -20,7 +20,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
     "lint": "eslint . --ext .ts,.tsx",
     "component:create": "hygen component new",
     "type-check": "tsc",
@@ -67,7 +68,8 @@
     "prettier": "^2.7.1",
     "puppeteer-core": "^25.7.0",
     "tailwindcss": "^3.1.8",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "^4.172.0"
   },
   "pnpm": {
     "overrides": {
